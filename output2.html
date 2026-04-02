@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name=generator content="blast2html; see https://github.com/thehyve/blast2html/">
+    
+    <title>Blast output</title>
+    
+    <style>
+      :root {
+        --primary-color: #2c3e50;
+        --secondary-color: #34495e;
+        --accent-color: #3498db;
+        --link-color: #2980b9;
+        --bg-color: #f8f9fa;
+        --content-bg: #ffffff;
+        --border-color: #e0e6ed;
+        --text-color: #333333;
+        --text-muted: #666666;
+      }
+
+      body {
+        color: var(--text-color);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background-color: var(--bg-color);
+        line-height: 1.6;
+        margin: 0;
+        padding: 20px;
+      }
+
+      :link, :visited {
+        color: var(--link-color);
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+      
+      :link:hover, :visited:hover {
+        color: var(--accent-color);
+        text-decoration: underline;
+      }
+
+      .right {
+        float: right;
+      }
+
+      /* Galaxy with html sanitization enabled strips the header of this html page. If so, show the user a warning.*/
+      #strip_html_warning {
+        display: none;
+      }
+      
+      #content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+        background-color: var(--content-bg);
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05), 0 1px 3px rgba(0,0,0,0.1);
+      }
+
+      h1, h2, h3, h4, h5, h6 {
+        color: var(--primary-color);
+        font-family: inherit;
+        font-weight: 600;
+        margin: 1.5em 0 0.5em;
+        line-height: 1.2;
+      }
+
+      h1 {
+        border-bottom: 2px solid var(--border-color);
+        font-size: 1.8rem;
+        padding-bottom: 0.3em;
+        margin-top: 0;
+      }
+
+      h2 {
+        font-size: 1.4rem;
+        margin-top: 2em;
+      }
+
+      h4.darkHeader {
+        color: var(--secondary-color);
+        font-size: 1.1rem;
+        margin-bottom: 1em;
+      }
+
+      #nodata {
+        font-weight: 600;
+      }
+
+      .index {
+        margin-bottom: 3em;
+      }
+      .index div.indexentry {
+        margin: 0.8em 1.6em;
+        font-weight: 500;
+        font-size: 1.05rem;
+      }
+      
+      .headerdata {
+        font-size: 0.95rem;
+        margin-bottom: 1em;
+      }
+      .headerdata .param {
+        font-weight: 600;
+        text-align: right;
+        padding: 0.2em 1em 0.2em 0;
+        color: var(--secondary-color);
+      }
+      .headerdata td {
+        padding: 0.2em 0;
+      }
+
+      .grey {
+        background-color: #f1f4f8;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        padding: 1.5em;
+        margin-bottom: 1.5em;
+      }
+
+      .white {
+        background-color: var(--content-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        padding: 1.5em;
+      }
+
+      .graphicrow {
+        clear: left;
+        width: 100%;
+      }
+
+      .graphicitem {
+        float: left;
+      }
+      
+      .graphics .grey {
+        text-align: center;
+      }
+
+      .graphic {
+        background-color: var(--content-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        padding: 1.5em;
+        margin: auto;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+      }
+
+      .centered, .defline, div.legend, div.tablewrapper {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .defline {
+        background-color: var(--content-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        margin: 1em auto;
+        padding: 0.5em 1em;
+        max-width: 50em;
+        text-align: center;
+        min-height: 1.5em;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      div.legend {
+        max-width: 40em;
+        margin-bottom: 1em;
+      }
+      div.legend div {
+        width: 100%;
+        color: white;
+        font-weight: 600;
+        font-size: 0.85rem;
+      }
+      div.legend div .graphicitem {
+        width: 20%;
+        padding: 0.3em 0;
+        text-align: center;
+        box-sizing: border-box;
+      }
+      div.legend div .graphicitem:first-child { border-radius: 4px 0 0 4px; }
+      div.legend div .graphicitem:last-child { border-radius: 0 4px 4px 0; }
+
+      div.tablewrapper {
+        width: 80%;
+        min-width: 60em;
+      }
+
+      @media (max-width: 72.5em) {
+        div.tablewrapper {
+          width: 100%;
+          min-width: 0px;
+        }
+      }
+
+      .scale {
+        width: 100%;
+        margin: 1.5em 0 1em;
+        font-weight: 600;
+        font-size: 0.85rem;
+      }
+      .scale div {
+        color: #e74c3c;
+        text-align: left;
+      }
+      .scale .graphicrow {
+        margin: 0.5em 0;
+      }
+      .scale .graphicitem {
+        position: relative;
+      }
+      .scale .graphicitem div {
+        margin: 0 1px;
+        padding: 0.2em 2px;
+        text-align: right;
+        background-color: #e74c3c;
+        color: white;
+        border-radius: 2px;
+      }
+      .scale .graphicitem:first-child div {
+        margin-left: 0px;
+      }
+      .scale .graphicitem:last-child div {
+        margin-right: 0px;
+      }
+      .scale .graphicitem .lastlabel {
+        position: absolute;
+        top: 0px;
+        left: 100%;
+        background-color: transparent;
+        color: #e74c3c;
+      }
+
+      a.matchresult {
+        display: block;
+        margin: 0;
+        padding: 2px 0;
+        transition: opacity 0.2s;
+      }
+      a.matchresult:hover {
+        opacity: 0.8;
+      }
+      div.matchrow {
+        margin-top: 4px;
+      }
+      div.matchrow, div.matchitem {
+        height: 6px;
+        border-radius: 3px;
+      }
+
+      table.descriptiontable {
+        width: 100%;
+        font-size: 0.9rem;
+        border-collapse: collapse;
+        color: var(--text-color);
+        background-color: var(--content-bg);
+        margin-top: 1em;
+      }
+      table.descriptiontable tr {
+        border-bottom: 1px solid var(--border-color);
+      }
+      table.descriptiontable tr:hover {
+        background-color: #f8f9fa;
+      }
+      table.descriptiontable th {
+        color: var(--secondary-color);
+        font-weight: 600;
+        background-color: #f1f4f8;
+        padding: 0.8em 1em;
+        text-align: center;
+        border-top: 1px solid var(--border-color);
+        border-bottom: 2px solid var(--border-color);
+      }
+      table.descriptiontable th:first-child {
+        text-align: left;
+      }
+      table.descriptiontable td {
+        padding: 0.8em 1em;
+        text-align: center;
+        vertical-align: middle;
+      }
+      table.descriptiontable td:first-child {
+        text-align: left;
+      }
+      table.descriptiontable td div {
+        max-width: 400px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .alignments .white {
+        padding: 0;
+        border: none;
+        background: transparent;
+      }
+      
+      .alignment {
+        background-color: var(--content-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 1.5em;
+        margin-bottom: 1.5em;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+      }
+      
+      div.linkheader {
+        padding-bottom: 0.8em;
+        margin-bottom: 1em;
+        border-bottom: 1px solid var(--border-color);
+        font-size: 0.9rem;
+      }
+      div.linkheader a.linkheader {
+        margin-right: 1.5em;
+        font-weight: 500;
+      }
+
+      .title .hittitle {
+        font-weight: 600;
+        color: var(--primary-color);
+        margin: 0 0 0.5em 0;
+        font-size: 1.05rem;
+      }
+      .title .titleinfo {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        margin: 0 0 1em 0;
+      }
+      .title .titleinfo .b {
+        color: var(--secondary-color);
+        font-weight: 600;
+        margin-left: 1em;
+      }
+      .title .titleinfo .b:first-child {
+        margin-left: 0;
+      }
+
+      .moretitles {
+        margin: 1em 0;
+        padding: 1em;
+        background-color: #f8f9fa;
+        border-radius: 4px;
+        border-left: 3px solid var(--border-color);
+      }
+      .moretitles .hittitle {
+        margin: 0 0 0.2em 0;
+      }
+      
+      a.showmoretitles {
+        display: inline-block;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 1em;
+        background-color: #f1f4f8;
+        padding: 0.3em 0.8em;
+        border-radius: 4px;
+      }
+
+      .hotspot {
+        background-color: #fcfcfc;
+        border: 1px solid #edf2f7;
+        border-radius: 6px;
+        padding: 1.2em;
+        margin-bottom: 1.5em;
+      }
+
+      .hotspot p.range {
+        font-size: 0.9rem;
+        margin: 0 0 1em 0;
+        display: flex;
+        align-items: center;
+      }
+      .hotspot p.range span.range {
+        font-weight: 600;
+        color: var(--secondary-color);
+        margin-right: auto;
+      }
+      .hotspot p.range a.range {
+        margin-left: 1em;
+        font-size: 0.85rem;
+        background-color: #f1f4f8;
+        padding: 0.2em 0.6em;
+        border-radius: 4px;
+      }
+
+      table.hotspotstable {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 1em;
+        background-color: white;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      table.hotspotstable th, table.hotspotstable td {
+        padding: 0.6em 1em;
+        text-align: center;
+        border-bottom: 1px solid var(--border-color);
+      }
+      table.hotspotstable th {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--secondary-color);
+        background-color: #f8f9fa;
+      }
+      table.hotspotstable td {
+        font-size: 0.9rem;
+        color: var(--text-color);
+      }
+
+      pre.alignmentgraphic {
+        background-color: #1e1e1e;
+        color: #d4d4d4;
+        padding: 1.5em;
+        border-radius: 6px;
+        overflow-x: auto;
+        font-family: "Consolas", "Monaco", "Courier New", monospace;
+        font-size: 0.85rem;
+        line-height: 1.4;
+        margin: 0;
+        box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+      }
+
+      footer {
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        margin-top: 3em;
+        padding-top: 1.5em;
+        border-top: 1px solid var(--border-color);
+      }
+    </style>
+
+    <script type="text/javascript">
+      function toggle_visibility(id) {
+          var e = document.getElementById(id);
+          if(e.style.display != 'block')
+              e.style.display = 'block';
+          else
+              e.style.display = 'none';
+      }
+    </script>
+
+  </head>
+
+  
+  <body>
+    
+    <div id="strip_html_warning">
+      <!-- This div should be hidden by the header css block. Galaxy
+      strips all css, breaking this page but making this warning
+      visible. This warning contains some ugly old skool tabular html
+      layout that is not stripped. -->
+      <table bgcolor="#FFE5C9"><tr><td><font color="red"><b>
+                <font size=5><center>This html page seems to have been stripped by Galaxy.</center></font>
+                Disable Galaxy's html sanitization feature to view the full page (see <font face=monospace>sanitize_all_html</font> in your galaxy's universe_wsgi.ini), or download this page instead of viewing it in Galaxy.
+      </b></font></td></tr></table>
+    </div>
+    
+    <div id=content>
+
+
+
+      
+      <section class=match id=match1>
+      
+        <h1>Nucleotide Sequence (16 letters)</h1>
+
+        <section class=header>
+
+          <table class=headerdata>
+            <tr><td class=param>Query ID:</td><td>Query_1</td></tr>
+            <tr><td class=param>Query definition:</td><td>No definition line</td></tr>
+            <tr><td class=param>Query length:</td><td>16</td></tr>
+            <tr><td class=param>Program:</td><td>BLASTN 2.2.28+</td></tr>
+            <tr><td class=param>Database:</td><td>/share/BlastDB/nt</td></tr>
+          </table>
+
+        </section>
+
+        <section>
+          <h2>No Hits</h2>
+          <div class=grey>
+            <table class=headerdata>
+              <tr><td class=param>Message:</td><td>No hits found</td></tr>
+            </table>
+          </div>
+        </section>
+      </section>
+
+    </div>
+
+    <footer>
+      This page was generated by <a href="https://github.com/thehyve/blast2html/">blast2html</a>.
+    </footer>
+  </body>
+</html>
+
